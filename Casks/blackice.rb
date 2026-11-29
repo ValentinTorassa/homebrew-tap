@@ -1,7 +1,7 @@
 cask "blackice" do
   # scripts/update-cask.sh sets both for each release.
-  version "1.1.1"
-  sha256 "d1d6f8f294015ce56fd1a0e0a785faead7e7e904cdf31c8d72fae3f1d8ba1e65"
+  version "1.2.0"
+  sha256 "3a3d3354a14fedd4a9289dfa23c2cd78b770d06b4a459dfa4cc8d061246c745e"
 
   url "https://github.com/ValentinTorassa/blackice/releases/download/v#{version}/Blackice-#{version}.zip"
   name "Blackice"
@@ -36,9 +36,9 @@ cask "blackice" do
   uninstall launchctl: "com.valentorassa.blackice.daemon"
 
   # The agents' homes from `blackice agent connect`, with their sign-ins (fx's, Codex's and
-  # opencode's are files there; Claude Code's is a login keychain item that zap leaves), and the
-  # daemon's logs and event log. blackice.toml, in ~/.config/blackice, holds the user's
-  # configuration and stays.
+  # opencode's are files there; Claude Code's is a login keychain item that zap leaves), the
+  # daemon's logs and event log, and the logs of `blackice run --log`. blackice.toml, in
+  # ~/.config/blackice, holds the user's configuration and stays.
   zap trash: [
     "~/.config/blackice/agent",
     "~/Library/Logs/blackice",
@@ -56,6 +56,9 @@ cask "blackice" do
     (or claude-code, codex, opencode).
     For hooks written by hand, load the daemon (a LaunchAgent for your user):
       blackice agent install
+
+    To log what one command, and every program it starts, connects to, in any
+    mode: blackice run --log -- claude
 
     After upgrading, run `blackice start` (Touch ID). If it exits with status 75,
     restart the Mac and run it again.
