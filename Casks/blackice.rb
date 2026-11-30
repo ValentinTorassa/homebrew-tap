@@ -1,7 +1,7 @@
 cask "blackice" do
   # scripts/update-cask.sh sets both for each release.
-  version "1.2.0"
-  sha256 "3a3d3354a14fedd4a9289dfa23c2cd78b770d06b4a459dfa4cc8d061246c745e"
+  version "1.2.1"
+  sha256 "e35c604f96e477936634ee0c3ce7db2f0566d09efe0b420a87a02c320e4f8dd2"
 
   url "https://github.com/ValentinTorassa/blackice/releases/download/v#{version}/Blackice-#{version}.zip"
   name "Blackice"
